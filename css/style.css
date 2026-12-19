@@ -106,6 +106,15 @@ h3{font-size:1.08rem;margin:0 0 8px}
 .promo-item .desc{font-size:.84rem;color:var(--muted);line-height:1.55}
 .promo-item .go{font-size:.84rem;font-weight:700;color:var(--brand-dark);margin-top:auto;padding-top:4px}
 .promo .note{margin-top:10px}
+/* 쿠팡 파트너스 제휴 추천 카드 (2026-12-20) */
+.promo.cps{border-color:#a9d8c9;background:linear-gradient(180deg,var(--mint-soft),var(--card) 72%)}
+.promo.cps .promo-label{color:var(--mint);background:var(--mint-soft);border:1px solid #b7e0d2}
+.promo-grid.single{grid-template-columns:1fr}
+.promo.cps .promo-item{background:#f6fcf9;border-color:#cfe9df}
+.promo.cps .promo-item:hover{border-color:var(--mint)}
+.promo.cps .promo-item .price{color:var(--mint);background:var(--mint-soft)}
+.promo.cps .promo-item .go{color:var(--mint)}
+.promo .cps-disc{margin:10px 0 0;font-size:.78rem;color:var(--muted)}
 @media (max-width:640px){.promo-grid{grid-template-columns:1fr}}
 
 /* footer */
