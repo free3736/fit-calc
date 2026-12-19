@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기초대사량·유지칼로리·단백질 계산기 (무료) | 핏계산소</title>
+<meta name="description" content="키·체중·나이·활동량만 넣으면 기초대사량(BMR), 유지칼로리(TDEE), 목표 칼로리와 단백질·탄수화물·지방(g), 물 섭취량까지 바로 계산합니다. 다이어트·벌크업·단백질 계산기 무료, 로그인·설치 없음.">
+<meta name="keywords" content="기초대사량 계산기, 유지칼로리 계산기, 칼로리 계산기, 단백질 계산기, 다이어트 칼로리, 벌크업 칼로리, 탄단지 계산기, BMR, TDEE">
+<meta property="og:title" content="기초대사량·유지칼로리·단백질 계산기 | 핏계산소">
+<meta property="og:description" content="다이어트·벌크업 목표 칼로리와 하루 단백질·탄수화물·지방 섭취량을 무료로 계산해 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://free3736.github.io/fit-calc/">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://free3736.github.io/fit-calc/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e35d3c'/%3E%3Ctext x='32' y='44' font-size='30' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3E%ED%95%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<!-- [AdSense 자리 ①] 애드센스 승인 후, 발급받은 스크립트를 이 자리에 붙여넣으세요.
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "핏계산소 — 기초대사량·유지칼로리·단백질 계산기",
+  "url": "https://free3736.github.io/fit-calc/",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+  "description": "키, 체중, 나이, 활동량으로 기초대사량(BMR), 유지칼로리(TDEE), 목표 칼로리, 탄수화물·단백질·지방 섭취량을 계산하는 무료 도구"
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">핏</span>핏계산소</a>
+    <nav class="site" aria-label="주요 메뉴">
+      <a href="index.html#calculator" aria-current="page">칼로리 계산</a>
+      <a href="tools/protein-calc.html">단백질</a>
+      <a href="tools/bmi-calc.html">BMI</a>
+      <a href="tools/calorie-burn.html">운동 칼로리</a>
+      <a href="index.html#guides">가이드</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <span class="badge">2026-12-20 기준 · 무료 · 로그인 없음</span>
+      <h1>다이어트·벌크업, 하루에 얼마나 먹어야 할까?</h1>
+      <p class="lead">키·체중·나이·활동량만 넣으면 <strong>기초대사량(BMR)</strong>, <strong>유지칼로리(TDEE)</strong>, 목표 칼로리와 <strong>단백질·탄수화물·지방(g)</strong>, 물 섭취량까지 바로 계산해 드립니다. 모든 계산은 브라우저 안에서만 이뤄지고 입력값은 어디에도 저장·전송되지 않습니다.</p>
+      <div class="kpi">
+        <div><strong>0원</strong>이용료·가입 없음</div>
+        <div><strong>4종</strong>무료 계산기</div>
+        <div><strong>6편</strong>다이어트·영양 가이드</div>
+      </div>
+    </section>
+
+    <section id="calculator" aria-label="칼로리·단백질 계산기">
+      <div class="grid cols-2">
+        <article class="card calc">
+          <h2>칼로리·단백질 한 번에 계산</h2>
+          <p class="sub">Mifflin-St Jeor 공식으로 기초대사량을 구하고 활동계수·목표를 반영합니다.</p>
+          <div class="grid-form">
+            <div>
+              <label for="m-sex">성별</label>
+              <div class="field"><select id="m-sex">
+                <option value="male">남성</option>
+                <option value="female">여성</option>
+              </select></div>
+            </div>
+            <div>
+              <label for="m-age">나이</label>
+              <div class="field"><input id="m-age" type="number" inputmode="numeric" min="14" max="100" value="30" autocomplete="off"><span>세</span></div>
+            </div>
+            <div>
+              <label for="m-height">키</label>
+              <div class="field"><input id="m-height" type="number" inputmode="decimal" min="120" max="230" step="0.1" value="175" autocomplete="off"><span>cm</span></div>
+            </div>
+            <div>
+              <label for="m-weight">체중</label>
+              <div class="field"><input id="m-weight" type="number" inputmode="decimal" min="30" max="250" step="0.1" value="72" autocomplete="off"><span>kg</span></div>
+            </div>
+            <div>
+              <label for="m-activity">활동량</label>
+              <div class="field"><select id="m-activity">
+                <option value="sedentary">거의 운동 안 함 (×1.2)</option>
+                <option value="light">가벼운 활동 · 주 1~3회 (×1.375)</option>
+                <option value="moderate" selected>보통 활동 · 주 3~5회 (×1.55)</option>
+                <option value="active">활발한 활동 · 주 6~7회 (×1.725)</option>
+                <option value="very">매우 활발 · 육체노동 (×1.9)</option>
+              </select></div>
+            </div>
+            <div>
+              <label for="m-goal">목표</label>
+              <div class="field"><select id="m-goal">
+                <option value="lose2">감량 (-20%)</option>
+                <option value="lose1">감량 (-10%)</option>
+                <option value="keep" selected>체중 유지</option>
+                <option value="gain1">증량 (+10%)</option>
+                <option value="gain2">증량 (+20%)</option>
+              </select></div>
+            </div>
+            <div>
+              <label for="m-protein">단백질 기준</label>
+              <div class="field"><select id="m-protein">
+                <option value="auto" selected>목표에 맞게 자동</option>
+                <option value="general">일반 건강 유지 (0.8~1.0g/kg)</option>
+                <option value="gym">근력 운동·벌크업 (1.6~2.2g/kg)</option>
+                <option value="diet">다이어트·감량 (1.6~2.4g/kg)</option>
+                <option value="senior">65세 이상 (1.0~1.2g/kg)</option>
+              </select></div>
+            </div>
+          </div>
+          <div class="alert" id="m-alert" role="alert" hidden></div>
+          <div class="result" aria-live="polite">
+            <div class="row"><span>기초대사량 (BMR)</span><strong id="m-bmr">-</strong></div>
+            <div class="row"><span>유지칼로리 (TDEE · 활동 반영)</span><strong id="m-tdee">-</strong></div>
+            <div class="row total"><span>목표 칼로리 (하루)</span><strong id="m-target">-</strong></div>
+            <div class="row"><span>단백질</span><strong id="m-protein-g">-</strong></div>
+            <div class="row"><span>탄수화물</span><strong id="m-carb">-</strong></div>
+            <div class="row"><span>지방</span><strong id="m-fat">-</strong></div>
+            <div class="row hl"><span>물 섭취 참고량 (체중×33mL)</span><strong id="m-water">-</strong></div>
+            <div class="row hl"><span>예상 체중 변화</span><strong id="m-weekly">-</strong></div>
+          </div>
+          <p class="note" id="m-note">단백질 기준: 목표에 맞게 자동</p>
+          <p class="note">Mifflin-St Jeor 공식 · 활동계수 1.2~1.9 · 지방은 목표 칼로리의 25%, 탄수화물은 남은 열량으로 계산합니다. 1kg 체지방 ≈ 7,700kcal 가정. 질환·임신·수유 중이거나 성장기라면 의사·영양사와 상담하세요. 이 계산기는 참고용이며 의학적 진단·치료를 대신하지 않습니다.</p>
+        </article>
+
+        <div>
+          <div class="mini-stats" aria-label="계산 결과 요약이 아닌 안내">
+            <div><strong>체중×33</strong><em>물 mL 참고량</em></div>
+            <div><strong>25%</strong><em>지방 열량 비율</em></div>
+            <div><strong>7,700</strong><em>지방 1kg 열량(kcal)</em></div>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>이럴 때 써 보세요</h3>
+            <ul class="small" style="padding-left:18px;margin:8px 0 0">
+              <li><strong>다이어트 시작:</strong> 유지칼로리에서 10~20% 뺀 목표 칼로리 확인</li>
+              <li><strong>벌크업·증량:</strong> 유지칼로리 +10~20%와 단백질 kg당 1.6~2.2g 확인</li>
+              <li><strong>운동 병행:</strong> 목표 칼로리에 맞춘 탄수화물·지방 g 배분</li>
+              <li><strong>단백질만 궁금할 때:</strong> <a href="tools/protein-calc.html">단백질 섭취량 계산기</a>로 한 끼 분량과 음식 환산 확인</li>
+            </ul>
+          </div>
+          <div class="disclosure" style="margin-top:16px">
+            <strong>안내:</strong> 이 사이트의 계산 결과는 일반적인 공식과 평균값을 바탕으로 한 <strong>참고용 추정치</strong>입니다. 개인의 질환, 복용 약, 임신·수유, 운동 강도 등에 따라 필요량이 달라질 수 있습니다.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="서브 계산기">
+      <h2>다른 무료 계산기</h2>
+      <div class="grid cols-3">
+        <a class="card link-card" href="tools/protein-calc.html">
+          <span class="tag">단백질</span>
+          <h3>단백질 섭취량 계산기</h3>
+          <p>목표별 하루 단백질 범위(g), 한 끼 분량, 닭가슴살·계란·두부·프로틴으로 바꾸면 얼마인지 계산합니다.</p>
+          <span class="more">계산해 보기 →</span>
+        </a>
+        <a class="card link-card" href="tools/bmi-calc.html">
+          <span class="tag">체중</span>
+          <h3>BMI 계산기</h3>
+          <p>대한비만학회 아시아-태평양 기준으로 비만 단계를 확인하고, 키에 맞는 정상 체중 범위를 알려 드립니다.</p>
+          <span class="more">계산해 보기 →</span>
+        </a>
+        <a class="card link-card" href="tools/calorie-burn.html">
+          <span class="tag">운동</span>
+          <h3>운동 칼로리 소모 계산기</h3>
+          <p>걷기·달리기·자전거·웨이트 등 14가지 운동의 소모 칼로리를 MET 값으로 계산합니다.</p>
+          <span class="more">계산해 보기 →</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="guides" aria-label="가이드">
+      <h2>다이어트·영양 가이드</h2>
+      <div class="grid cols-3">
+        <a class="card link-card" href="guides/bmr-tdee.html">
+          <span class="tag">기초 지식</span>
+          <h3>기초대사량·유지칼로리 계산 원리</h3>
+          <p>BMR 공식(Mifflin-St Jeor)과 활동계수, 유지칼로리에서 목표 칼로리를 정하는 방법을 설명합니다.</p>
+          <span class="more">읽어 보기 →</span>
+        </a>
+        <a class="card link-card" href="guides/protein-intake.html">
+          <span class="tag">단백질</span>
+          <h3>하루 단백질 권장량 — 일반·근력·다이어트</h3>
+          <p>체중 kg당 0.8g부터 2.4g까지, 목표별 단백질 섭취량과 나누는 법을 정리했습니다.</p>
+          <span class="more">읽어 보기 →</span>
+        </a>
+        <a class="card link-card" href="guides/protein-foods.html">
+          <span class="tag">식품</span>
+          <h3>단백질 많은 음식 함량표</h3>
+          <p>닭가슴살·계란·두부·그릭요거트·소고기·연어·프로틴의 100g당 단백질을 비교했습니다.</p>
+          <span class="more">읽어 보기 →</span>
+        </a>
+        <a class="card link-card" href="guides/calorie-deficit.html">
+          <span class="tag">다이어트</span>
+          <h3>칼로리 적자 계산 — 얼마나, 얼마나 빨리?</h3>
+          <p>주당 0.5kg 감량을 위한 하루 적자 계산법과 정체기 대처, 안전한 감량 속도를 안내합니다.</p>
+          <span class="more">읽어 보기 →</span>
+        </a>
+        <a class="card link-card" href="guides/bmi-korean-standard.html">
+          <span class="tag">체중</span>
+          <h3>한국인 BMI 기준과 한계</h3>
+          <p>아시아-태평양 기준 23·25·30의 의미와 BMI로 알 수 없는 체지방·허리둘레를 설명합니다.</p>
+          <span class="more">읽어 보기 →</span>
+        </a>
+        <a class="card link-card" href="guides/calorie-burn-met.html">
+          <span class="tag">운동</span>
+          <h3>MET로 보는 운동별 칼로리 소모</h3>
+          <p>운동 칼로리 계산 공식과 MET 값 표, 체중별 30분 운동 소모량 예시를 정리했습니다.</p>
+          <span class="more">읽어 보기 →</span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-label="이용 안내">
+      <div class="disclosure">
+        <strong>광고·제휴 안내(예정):</strong> 이 사이트는 운영 비용을 위해 Google AdSense 광고와 쿠팡 파트너스 등 제휴 링크를 사용할 수 있습니다. 제휴 링크를 통해 구매하시면 일정 수수료를 사이트 운영자가 받을 수 있으며, 구매 가격에는 영향이 없습니다. (광고·제휴 승인 후 문구를 확정합니다.)
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>© 2026 핏계산소 · 무료 건강 계산기 (참고용, 의학적 조언 아님)</div>
+    <nav aria-label="바닥글 메뉴">
+      <a href="index.html">홈</a>
+      <a href="tools/protein-calc.html">단백질 계산기</a>
+      <a href="tools/bmi-calc.html">BMI 계산기</a>
+      <a href="tools/calorie-burn.html">운동 칼로리</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+<script src="js/fit.js"></script>
+</body>
+</html>

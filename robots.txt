@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://free3736.github.io/fit-calc/sitemap.xml

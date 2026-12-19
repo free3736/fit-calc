@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운동 칼로리 소모 계산기 — 걷기·달리기·자전거·웨이트 MET 계산 (무료) | 핏계산소</title>
+<meta name="description" content="체중과 운동 종류, 운동 시간을 넣으면 MET 값으로 소모 칼로리를 계산합니다. 걷기·조깅·달리기·자전거·등산·수영·웨이트·줄넘기·요가 등 14가지 운동을 무료로 비교해 보세요.">
+<meta name="keywords" content="운동 칼로리 계산기, 칼로리 소모 계산기, 걷기 칼로리, 달리기 칼로리, 자전거 칼로리, MET 계산, 웨이트 칼로리, 줄넘기 칼로리">
+<meta property="og:title" content="운동 칼로리 소모 계산기 (MET) | 핏계산소">
+<meta property="og:description" content="걷기·달리기·자전거·웨이트 등 운동별 소모 칼로리를 무료로 계산하세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://free3736.github.io/fit-calc/tools/calorie-burn.html">
+<link rel="canonical" href="https://free3736.github.io/fit-calc/tools/calorie-burn.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e35d3c'/%3E%3Ctext x='32' y='44' font-size='30' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3E%ED%95%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"운동 칼로리 소모 계산기","url":"https://free3736.github.io/fit-calc/tools/calorie-burn.html","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":"ko-KR","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"운동 종류와 시간, 체중으로 MET 기반 소모 칼로리를 계산하는 무료 도구"}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">핏</span>핏계산소</a>
+    <nav class="site" aria-label="주요 메뉴">
+      <a href="../index.html#calculator">칼로리 계산</a>
+      <a href="protein-calc.html">단백질</a>
+      <a href="bmi-calc.html">BMI</a>
+      <a href="calorie-burn.html" aria-current="page">운동 칼로리</a>
+      <a href="../index.html#guides">가이드</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <span class="badge">무료 · 로그인 없음</span>
+      <h1>운동 칼로리 소모 계산기</h1>
+      <p class="lead">체중과 운동 종류, 시간을 고르면 MET(운동 강도 지수)로 소모 칼로리를 계산합니다. 같은 시간이라도 체중이 클수록 소모량이 더 큽니다.</p>
+    </section>
+
+    <section aria-label="운동 칼로리 계산">
+      <div class="grid cols-2">
+        <article class="card calc">
+          <h2>내 운동 칼로리 계산</h2>
+          <p class="sub">소모 칼로리(kcal) ≈ MET × 3.5 × 체중(kg) ÷ 200 × 시간(분)</p>
+          <label for="c-weight">체중</label>
+          <div class="field"><input id="c-weight" type="number" inputmode="decimal" min="30" max="250" step="0.1" value="72" autocomplete="off"><span>kg</span></div>
+          <label for="c-met">운동 종류</label>
+          <div class="field"><select id="c-met">
+            <option value="walk_slow">천천히 걷기 (시속 4km) · 3.0 MET</option>
+            <option value="walk_fast" selected>빠르게 걷기 (시속 5.5~6km) · 4.3 MET</option>
+            <option value="jog">조깅 (시속 8km) · 7.0 MET</option>
+            <option value="run">달리기 (시속 10km) · 9.8 MET</option>
+            <option value="bike">자전거 (보통 속도) · 6.8 MET</option>
+            <option value="hike">등산·트레킹 · 6.0 MET</option>
+            <option value="swim">수영 (자유형 보통) · 5.8 MET</option>
+            <option value="weights">웨이트 트레이닝 (중간 강도) · 4.0 MET</option>
+            <option value="jump">줄넘기 (중간 속도) · 11.0 MET</option>
+            <option value="yoga">요가·스트레칭 · 2.5 MET</option>
+            <option value="badminton">배드민턴 · 5.5 MET</option>
+            <option value="soccer">축구 (동호회 수준) · 7.0 MET</option>
+            <option value="dance">댄스·줌바 · 5.0 MET</option>
+            <option value="clean">청소·집안일 · 3.3 MET</option>
+          </select></div>
+          <label for="c-min">운동 시간</label>
+          <div class="field"><input id="c-min" type="number" inputmode="numeric" min="1" max="600" step="1" value="30" autocomplete="off"><span>분</span></div>
+          <div class="alert" id="c-alert" role="alert" hidden></div>
+          <div class="result" aria-live="polite">
+            <div class="row total"><span>소모 칼로리 (추정)</span><strong id="c-kcal">-</strong></div>
+            <div class="row"><span>밥 한 공기(약 300kcal) 기준</span><strong id="c-rice">-</strong></div>
+            <div class="row"><span>체지방 환산 (1kg = 7,700kcal)</span><strong id="c-fat">-</strong></div>
+            <div class="row hl"><span>매일 30일 했을 때 누적</span><strong id="c-month">-</strong></div>
+          </div>
+          <p class="note">MET 값은 일반 성인 평균 강도의 추정치입니다. 운동 강도(속도·경사·휴식 시간)·체구성·효율에 따라 실제 소모량은 10~20% 이상 차이가 날 수 있습니다. 운동 후 식욕 증가로 섭취가 늘면 총 칼로리 적자가 줄어듭니다.</p>
+        </article>
+
+        <div class="card">
+          <h3>체중 70kg 기준 30분 운동별 소모량 (참고)</h3>
+          <table>
+            <thead><tr><th>운동</th><th>MET</th><th>30분 소모</th></tr></thead>
+            <tbody>
+              <tr><td>요가·스트레칭</td><td>2.5</td><td>약 92 kcal</td></tr>
+              <tr><td>청소·집안일</td><td>3.3</td><td>약 121 kcal</td></tr>
+              <tr><td>빠르게 걷기</td><td>4.3</td><td>약 158 kcal</td></tr>
+              <tr><td>웨이트 트레이닝</td><td>4.0</td><td>약 147 kcal</td></tr>
+              <tr><td>배드민턴</td><td>5.5</td><td>약 202 kcal</td></tr>
+              <tr><td>등산·트레킹</td><td>6.0</td><td>약 221 kcal</td></tr>
+              <tr><td>자전거 (보통)</td><td>6.8</td><td>약 250 kcal</td></tr>
+              <tr><td>조깅 (8km/h)</td><td>7.0</td><td>약 257 kcal</td></tr>
+              <tr><td>달리기 (10km/h)</td><td>9.8</td><td>약 360 kcal</td></tr>
+              <tr><td>줄넘기</td><td>11.0</td><td>약 404 kcal</td></tr>
+            </tbody>
+          </table>
+          <p class="note">본인 체중에 맞는 값은 위 계산기로 확인하세요. 자세한 공식과 표는 <a href="../guides/calorie-burn-met.html">MET로 보는 운동별 칼로리 소모</a>에 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="관련 도구">
+      <div class="grid cols-2">
+        <a class="card link-card" href="../index.html#calculator"><span class="tag">계산기</span><h3>유지칼로리·목표 칼로리 계산</h3><p>운동으로 태우는 칼로리와 먹는 칼로리를 함께 맞춰 보세요.</p><span class="more">계산해 보기 →</span></a>
+        <a class="card link-card" href="../guides/calorie-deficit.html"><span class="tag">가이드</span><h3>운동과 식단으로 적자 만들기</h3><p>하루 적자를 식사와 운동으로 나눠 배분하는 방법을 정리했습니다.</p><span class="more">읽어 보기 →</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>© 2026 핏계산소 · 무료 건강 계산기 (참고용, 의학적 조언 아님)</div>
+    <nav aria-label="바닥글 메뉴">
+      <a href="../index.html">홈</a>
+      <a href="protein-calc.html">단백질 계산기</a>
+      <a href="bmi-calc.html">BMI 계산기</a>
+      <a href="calorie-burn.html">운동 칼로리</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+<script src="../js/fit.js"></script>
+</body>
+</html>

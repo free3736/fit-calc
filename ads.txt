@@ -1,0 +1,2 @@
+# 광고·제휴가 들어갈 때 ads.txt (Google AdSense 승인 후, 발급받은 pub ID로 바꾸세요)
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

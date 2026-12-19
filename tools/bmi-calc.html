@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMI 계산기 — 대한비만학회 아시아-태평양 기준 비만 단계·정상 체중 | 핏계산소</title>
+<meta name="description" content="키와 체중만 넣으면 BMI(체질량지수)와 대한비만학회 아시아-태평양 기준 비만 단계(저체중·정상·비만 전 단계·1~3단계 비만), 키에 맞는 정상 체중 범위를 바로 계산합니다. 무료, 로그인 없음.">
+<meta name="keywords" content="BMI 계산기, 체질량지수 계산기, 비만 기준, 아시아태평양 비만 기준, 정상 체중 계산, 대한비만학회 BMI, 저체중 기준">
+<meta property="og:title" content="BMI 계산기 — 아시아-태평양 기준 비만 단계 | 핏계산소">
+<meta property="og:description" content="BMI와 비만 단계, 키에 맞는 정상 체중 범위를 바로 계산해 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://free3736.github.io/fit-calc/tools/bmi-calc.html">
+<link rel="canonical" href="https://free3736.github.io/fit-calc/tools/bmi-calc.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e35d3c'/%3E%3Ctext x='32' y='44' font-size='30' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3E%ED%95%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"BMI 계산기","url":"https://free3736.github.io/fit-calc/tools/bmi-calc.html","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":"ko-KR","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"키와 체중으로 BMI와 아시아-태평양 기준 비만 단계, 정상 체중 범위를 계산하는 무료 도구"}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">핏</span>핏계산소</a>
+    <nav class="site" aria-label="주요 메뉴">
+      <a href="../index.html#calculator">칼로리 계산</a>
+      <a href="protein-calc.html">단백질</a>
+      <a href="bmi-calc.html" aria-current="page">BMI</a>
+      <a href="calorie-burn.html">운동 칼로리</a>
+      <a href="../index.html#guides">가이드</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <span class="badge">무료 · 로그인 없음</span>
+      <h1>BMI·비만 단계 계산기</h1>
+      <p class="lead">키와 체중으로 체질량지수(BMI)를 계산하고, 대한비만학회 아시아-태평양 기준으로 비만 단계와 키에 맞는 정상 체중 범위를 알려 드립니다.</p>
+    </section>
+
+    <section aria-label="BMI 계산">
+      <div class="grid cols-2">
+        <article class="card calc">
+          <h2>내 BMI 계산</h2>
+          <p class="sub">BMI = 체중(kg) ÷ 키(m)²</p>
+          <label for="b-height">키</label>
+          <div class="field"><input id="b-height" type="number" inputmode="decimal" min="120" max="230" step="0.1" value="175" autocomplete="off"><span>cm</span></div>
+          <label for="b-weight">체중</label>
+          <div class="field"><input id="b-weight" type="number" inputmode="decimal" min="30" max="250" step="0.1" value="72" autocomplete="off"><span>kg</span></div>
+          <div class="alert" id="b-alert" role="alert" hidden></div>
+          <div class="result" aria-live="polite">
+            <div class="row total"><span>BMI</span><strong id="b-bmi">-</strong></div>
+            <div class="row hl"><span>비만 단계 (아시아-태평양 기준)</span><strong id="b-cat">-</strong></div>
+            <div class="row"><span>키에 맞는 정상 체중 (BMI 18.5~22.9)</span><strong id="b-range">-</strong></div>
+          </div>
+          <p class="note">근육량이 많은 사람은 BMI가 높게, 근육이 적은 사람은 정상 체중이어도 체지방이 높을 수 있습니다. BMI는 선별 도구이며 체지방률·허리둘레와 함께 봐야 합니다. 임신 중이거나 성장기 청소년은 성인 기준을 적용하지 않습니다.</p>
+        </article>
+
+        <div class="card">
+          <h3>대한비만학회 아시아-태평양 기준</h3>
+          <table>
+            <thead><tr><th>BMI (kg/m²)</th><th>단계</th></tr></thead>
+            <tbody>
+              <tr><td>18.5 미만</td><td>저체중</td></tr>
+              <tr><td>18.5 ~ 22.9</td><td>정상 체중</td></tr>
+              <tr><td>23.0 ~ 24.9</td><td>비만 전 단계</td></tr>
+              <tr><td>25.0 ~ 29.9</td><td>1단계 비만</td></tr>
+              <tr><td>30.0 ~ 34.9</td><td>2단계 비만</td></tr>
+              <tr><td>35.0 이상</td><td>3단계 비만</td></tr>
+            </tbody>
+          </table>
+          <p class="note">같은 BMI라도 아시아인의 복부비만·대사질환 위험이 더 높아 서양 기준(25·30)보다 낮은 23·25를 비만 기준으로 씁니다. 허리둘레 기준은 남성 90cm, 여성 85cm 이상입니다. 자세한 내용은 <a href="../guides/bmi-korean-standard.html">한국인 BMI 기준과 한계</a>를 참고하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="다음 단계">
+      <div class="grid cols-2">
+        <a class="card link-card" href="../index.html#calculator"><span class="tag">계산기</span><h3>내 BMI에 맞는 목표 칼로리</h3><p>기초대사량·유지칼로리와 단백질·탄수화물·지방 섭취량을 계산합니다.</p><span class="more">계산해 보기 →</span></a>
+        <a class="card link-card" href="../guides/calorie-deficit.html"><span class="tag">가이드</span><h3>적자 계산으로 감량 속도 정하기</h3><p>주당 몇 kg이 안전한지, 하루 얼마를 줄이면 되는지 정리했습니다.</p><span class="more">읽어 보기 →</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>© 2026 핏계산소 · 무료 건강 계산기 (참고용, 의학적 조언 아님)</div>
+    <nav aria-label="바닥글 메뉴">
+      <a href="../index.html">홈</a>
+      <a href="protein-calc.html">단백질 계산기</a>
+      <a href="bmi-calc.html">BMI 계산기</a>
+      <a href="calorie-burn.html">운동 칼로리</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+<script src="../js/fit.js"></script>
+</body>
+</html>

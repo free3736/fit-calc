@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>단백질 섭취량 계산기 — 하루 단백질·한 끼 분량·음식 환산 (무료) | 핏계산소</title>
+<meta name="description" content="체중과 목표(일반 유지·근력 운동·다이어트·시니어)만 넣으면 하루 단백질 권장 범위(g), 한 끼 단백질, 닭가슴살·계란·두부·그릭요거트·우유·프로틴으로 바꾸면 얼마인지 바로 계산합니다.">
+<meta name="keywords" content="단백질 계산기, 하루 단백질, 단백질 섭취량, 체중당 단백질, 다이어트 단백질, 벌크업 단백질, 프로틴 섭취량">
+<meta property="og:title" content="단백질 섭취량 계산기 | 핏계산소">
+<meta property="og:description" content="목표별 하루 단백질(g)과 한 끼 분량, 음식 환산을 무료로 계산하세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://free3736.github.io/fit-calc/tools/protein-calc.html">
+<link rel="canonical" href="https://free3736.github.io/fit-calc/tools/protein-calc.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e35d3c'/%3E%3Ctext x='32' y='44' font-size='30' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3E%ED%95%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"단백질 섭취량 계산기","url":"https://free3736.github.io/fit-calc/tools/protein-calc.html","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":"ko-KR","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"체중과 목표로 하루 단백질 섭취량과 한 끼 분량, 음식 환산을 계산하는 무료 도구"}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">핏</span>핏계산소</a>
+    <nav class="site" aria-label="주요 메뉴">
+      <a href="../index.html#calculator">칼로리 계산</a>
+      <a href="protein-calc.html" aria-current="page">단백질</a>
+      <a href="bmi-calc.html">BMI</a>
+      <a href="calorie-burn.html">운동 칼로리</a>
+      <a href="../index.html#guides">가이드</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <span class="badge">무료 · 로그인 없음</span>
+      <h1>단백질 섭취량 계산기</h1>
+      <p class="lead">체중과 목표를 고르면 하루 단백질 범위와 한 끼 분량, 자주 먹는 음식으로 환산한 양을 계산합니다.</p>
+    </section>
+
+    <section aria-label="단백질 계산">
+      <div class="grid cols-2">
+        <article class="card calc">
+          <h2>내 하루 단백질 계산</h2>
+          <p class="sub">체중 1kg당 단백질 g 범위로 계산합니다.</p>
+          <label for="p-weight">체중</label>
+          <div class="field"><input id="p-weight" type="number" inputmode="decimal" min="30" max="250" step="0.1" value="72" autocomplete="off"><span>kg</span></div>
+          <label for="p-goal">목표</label>
+          <div class="field"><select id="p-goal">
+            <option value="general">일반 건강 유지 — 0.8~1.0 g/kg</option>
+            <option value="gym">근력 운동·벌크업 — 1.6~2.2 g/kg</option>
+            <option value="diet">다이어트·체지방 감량 — 1.6~2.4 g/kg</option>
+            <option value="senior">65세 이상 시니어 — 1.0~1.2 g/kg</option>
+          </select></div>
+          <div class="alert" id="p-alert" role="alert" hidden></div>
+          <div class="result" aria-live="polite">
+            <div class="row total"><span>하루 단백질 범위</span><strong><span id="p-low">-</span> ~ <span id="p-high">-</span></strong></div>
+            <div class="row"><span>나누어 먹기</span><strong id="p-meal3">-</strong></div>
+            <div class="row"><span>나누어 먹기</span><strong id="p-meal4">-</strong></div>
+          </div>
+          <p class="note">범위의 중간값을 한 끼 분량 계산에 사용했습니다. 2020 한국인 영양소 섭취기준의 성인 권장섭취량(남 65g·여 55g)은 일반 건강 유지 범위와 비슷한 수준입니다. 신장 질환 등 단백질 제한이 필요한 경우에는 반드시 의사와 상담하세요.</p>
+        </article>
+
+        <div class="card">
+          <h3>하루 단백질을 음식으로 바꾸면 (하한 기준)</h3>
+          <p class="sub">일반적인 조리·가공 식품의 평균값으로 계산한 대략의 양입니다.</p>
+          <div class="result">
+            <div class="row"><span>닭가슴살 (100g당 23g)</span><strong id="p-eq-chicken">-</strong></div>
+            <div class="row"><span>삶은 계란 (1개 50g·6g)</span><strong id="p-eq-egg">-</strong></div>
+            <div class="row"><span>두부 (100g당 8g)</span><strong id="p-eq-tofu">-</strong></div>
+            <div class="row"><span>그릭요거트 (100g당 9g)</span><strong id="p-eq-yogurt">-</strong></div>
+            <div class="row"><span>우유 (200mL당 6.6g)</span><strong id="p-eq-milk">-</strong></div>
+            <div class="row"><span>프로틴 1스쿱 (30g당 24g)</span><strong id="p-eq-protein">-</strong></div>
+          </div>
+          <p class="note">브랜드·부위·조리법에 따라 함량이 다릅니다. 더 많은 식품은 <a href="../guides/protein-foods.html">단백질 많은 음식 함량표</a>를 참고하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="참고 가이드">
+      <div class="grid cols-2">
+        <a class="card link-card" href="../guides/protein-intake.html"><span class="tag">가이드</span><h3>하루 단백질 권장량 자세히 보기</h3><p>목표별 단백질 범위의 근거와 나누어 먹는 방법을 정리했습니다.</p><span class="more">읽어 보기 →</span></a>
+        <a class="card link-card" href="../index.html#calculator"><span class="tag">계산기</span><h3>칼로리·탄단지 계산기</h3><p>목표 칼로리와 탄수화물·지방 배분까지 한 번에 계산합니다.</p><span class="more">계산해 보기 →</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>© 2026 핏계산소 · 무료 건강 계산기 (참고용, 의학적 조언 아님)</div>
+    <nav aria-label="바닥글 메뉴">
+      <a href="../index.html">홈</a>
+      <a href="protein-calc.html">단백질 계산기</a>
+      <a href="bmi-calc.html">BMI 계산기</a>
+      <a href="calorie-burn.html">운동 칼로리</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+<script src="../js/fit.js"></script>
+</body>
+</html>
